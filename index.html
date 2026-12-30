@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <title>Grandline: Dawn Breaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Grandline Dawn Breaker arena game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Grandline Dawn Breaker home"><span class="brand-mark">☠</span><span>GRANDLINE<span class="brand-sub">DAWN BREAKER</span></span></a>
+      <div class="mission"><span class="live-dot"></span><span id="mission-label">THE DOCKS · SURVIVE THE RAID</span></div>
+      <div class="top-actions"><div class="wave-chip">WAVE <b id="wave-number">01</b><span class="wave-slash">/</span><span id="wave-total">03</span></div><button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫</button><button id="pause-btn" class="icon-btn" aria-label="Pause game" title="Pause">Ⅱ</button></div>
+    </header>
+    <section class="hud-left" aria-label="Player status">
+      <div class="player-title"><div class="avatar">D</div><div><div class="eyebrow">CAPTAIN</div><div class="player-name">THE DAWN PIRATE</div></div></div>
+      <div class="stat-row"><span>VITALITY</span><b id="hp-text">100 <small>/ 100</small></b></div><div class="bar hp-bar"><i id="hp-fill"></i><span></span></div>
+      <div class="stat-row energy-label"><span>HOLDING THE LINE</span><b id="combo-text">0 <small>HITS</small></b></div><div class="bar energy-bar"><i id="combo-fill"></i></div>
+      <div class="form-card"><span class="form-glyph">✦</span><div><div class="eyebrow">ACTIVE FORM</div><strong id="form-name">BASE</strong></div><span class="form-key">1—5</span></div>
+    </section>
+    <section class="hud-right" aria-label="Raid status"><div class="enemy-count"><span class="skull-dot">✦</span><span><b id="enemy-count">0</b><small>HOSTILES</small></span></div><div class="raid-note"><span class="note-line"></span><span id="raid-caption">BREAK THROUGH THE RAID</span></div></section>
+    <div class="center-message" id="center-message" aria-live="polite"></div>
+    <div class="boss-hud" id="boss-hud"><div class="boss-top"><span>RAID CAPTAIN</span><b id="boss-hp-text">100%</b></div><div class="bar boss-bar"><i id="boss-fill"></i></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="bottom-ui">
+      <div class="move-deck" id="move-deck"></div>
+      <div class="bottom-foot"><div class="controls-hint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><i></i><span><kbd>SPACE</kbd> JUMP</span><i></i><span><kbd>CTRL</kbd> DODGE</span><i></i><span><kbd>G</kbd> FORM SHIFT</span></div><div class="stage-label"><span>GRANDLINE</span><b>01</b><span>·</span><span>PORT TOWN</span></div></div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <div class="overlay-kicker"><span class="live-dot"></span> A PIRATE'S WILL NEVER BREAK</div>
+        <h1 id="overlay-title">DAWN<br><em>BREAKER</em></h1>
+        <p id="overlay-copy">The Navy has seized the harbor. Break their lines, master your forms, and send the raid captain packing.</p>
+        <div class="overlay-details"><span><b>03</b> WAVES</span><span class="detail-rule"></span><span><b>08</b> SIGNATURE MOVES</span><span class="detail-rule"></span><span><b>01</b> CAPTAIN</span></div>
+        <button id="play-btn" class="play-btn"><span>ENTER THE FIGHT</span><b>↗</b></button>
+        <div class="overlay-controls">MOVE <b>WASD</b><span>·</span> ATTACK <b>Q E R F Z X C V</b><span>·</span> SWITCH FORM <b>1–5</b></div>
+      </div>
+      <div class="overlay-decoration">自由<br><span>FREEDOM HAS A PRICE</span></div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
