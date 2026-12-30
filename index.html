@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#071b2c">
+<title>Grand Line: Cloudbreak</title>
+<style>
+:root{color-scheme:dark;--cream:#fff4d6;--gold:#ffca66;--cyan:#76e5ec;--ink:#071b2c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071b2c;color:var(--cream);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;touch-action:none}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 12%,#254c63 0,#102d43 44%,#071725 100%)}
+#game{position:relative;width:min(100vw,160vh);height:min(100vh,62.5vw);max-height:100vh;overflow:hidden;border:1px solid #ffffff20;border-radius:20px;box-shadow:0 24px 100px #0009;background:#91d9e8}
+canvas{display:block;width:100%;height:100%;image-rendering:auto}
+.hud{position:absolute;inset:0;pointer-events:none;padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 2px 3px #071725aa}
+.topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.brand{font-weight:1000;letter-spacing:.13em;font-size:12px;color:#fff4d6;text-transform:uppercase}.brand b{color:#ffca66}.stats{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}.chip{padding:7px 11px;background:#08263bc9;border:1px solid #ffffff2b;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.06em;backdrop-filter:blur(8px)}.chip em{font-style:normal;color:#ffca66}
+.health-wrap{width:min(230px,36vw);margin-top:8px}.health-label{font-size:10px;font-weight:1000;letter-spacing:.14em;margin-bottom:5px}.healthbar{height:10px;border:1px solid #ffffff88;border-radius:9px;background:#0717259c;overflow:hidden}.healthfill{height:100%;width:100%;border-radius:8px;background:linear-gradient(90deg,#ff6d57,#ffc15c);box-shadow:0 0 15px #ff7849}
+.bottomline{display:flex;justify-content:space-between;align-items:end;gap:12px}.hint{font-size:11px;color:#fff7d9bb;font-weight:700;letter-spacing:.04em}.ability-row{display:flex;gap:7px}.ability{min-width:56px;padding:8px 8px 7px;text-align:center;border-radius:11px;background:#08263bc9;border:1px solid #ffffff30;font-size:9px;font-weight:900;letter-spacing:.04em;transition:opacity .15s}.ability strong{display:block;font-size:14px;color:#ffcf74}.ability.off{opacity:.42}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,#071725c9,#0717256b 45%,#07172545);transition:opacity .3s}.overlay.hidden{opacity:0;pointer-events:none}.panel{width:min(590px,90%);padding:30px 34px 26px;text-align:center;border:1px solid #fff4d64c;border-radius:24px;background:linear-gradient(145deg,#102f48ed,#081d30ee);box-shadow:0 20px 70px #00101e99, inset 0 1px #ffffff20}.eyebrow{font-size:10px;letter-spacing:.25em;font-weight:1000;color:#73e0e5;text-transform:uppercase}.panel h1{margin:7px 0 2px;font-size:clamp(34px,6vw,57px);font-weight:1000;line-height:.98;letter-spacing:-.05em;color:#fff2cf;text-shadow:0 4px #a95b3a}.panel h1 span{color:#ffcb6a}.subtitle{margin:10px auto 19px;max-width:430px;color:#d8e6e5;font-size:13px;line-height:1.55}.feature{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}.feature span{padding:6px 10px;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff1d;color:#ddf0e9;font-size:10px;font-weight:800}.cta{border:0;border-radius:12px;padding:12px 24px;background:linear-gradient(135deg,#ffd376,#ff9f61);color:#182a35;font-weight:1000;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 5px 0 #af5a43,0 10px 24px #ff9a4c33;cursor:pointer}.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #af5a43}.foot{margin-top:16px;font-size:10px;color:#b8d0d2}.controls{display:none;position:absolute;inset:auto 0 12px;justify-content:space-between;align-items:end;padding:0 12px;pointer-events:none}.pad,.actionpad{display:grid;gap:5px;pointer-events:auto}.pad{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,39px)}.actionpad{grid-template-columns:repeat(2,49px)}.touch{border:1px solid #ffffff44;background:#09253bc9;color:#fff4d6;border-radius:12px;font-weight:1000;box-shadow:0 3px 0 #061a2acc;touch-action:none}.touch:active{background:#ffbf64;color:#172638}.spacer{visibility:hidden}.toast{position:absolute;left:50%;top:23%;transform:translate(-50%,-12px);padding:10px 15px;border-radius:999px;background:#08263bdb;border:1px solid #ffcf7470;color:#ffe4a3;font-size:12px;font-weight:1000;letter-spacing:.08em;opacity:0;transition:.18s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){#game{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}.hud{padding:12px}.brand{font-size:10px}.chip{font-size:9px;padding:6px 8px}.health-wrap{margin-top:6px}.bottomline{align-items:flex-start;margin-bottom:112px}.hint{max-width:120px;font-size:9px}.ability-row{gap:4px}.ability{min-width:44px;padding:6px 4px;font-size:8px}.ability strong{font-size:12px}.controls{display:flex}.panel{padding:24px 20px}.subtitle{font-size:12px}}
+@media(hover:none) and (max-width:900px){.controls{display:flex}}
+</style>
+</head>
+<body>
+<main id="game" aria-label="Grand Line Cloudbreak game">
+<canvas id="scene" width="960" height="600"></canvas>
+<div class="hud">
+  <div class="topline"><div><div class="brand">GRAND LINE <b>· CLOUD BREAK</b></div><div class="health-wrap"><div class="health-label">CAPTAIN'S VITALITY</div><div class="healthbar"><div id="healthFill" class="healthfill"></div></div></div></div><div class="stats"><div class="chip">WAVE <em id="wave">01</em></div><div class="chip">BOUNTY <em id="score">0000</em></div><div class="chip">FORM <em id="form">BASE</em></div></div></div>
+  <div class="bottomline"><div class="hint" id="hint">WASD move · SPACE jump · 1–5 forms · Q aura</div><div class="ability-row"><div class="ability" id="a1"><strong>J</strong>PISTOL</div><div class="ability" id="a2"><strong>K</strong>BAZOOKA</div><div class="ability" id="a3"><strong>L</strong>GATLING</div><div class="ability" id="a4"><strong>U</strong>ROCKET</div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay"><section class="panel"><div class="eyebrow">A rubber-hearted pirate adventure</div><h1>GRAND LINE:<br><span>CLOUDBREAK</span></h1><p class="subtitle">A storm has swallowed the sky-island. Bounce, stretch and send the navy flying — then awaken your legendary fluffy form.</p><div class="feature"><span>✦ 5 pirate forms</span><span>✦ Endless navy waves</span><span>✦ Haki-powered brawling</span></div><button class="cta" id="startBtn">Set sail</button><div class="foot">WASD / arrows to move · SPACE to jump · J K L U to attack<br>1–5 transform · 0 return · Q toggle Haki</div></section></div>
+<div class="controls" id="controls"><div class="pad"><span class="spacer"></span><button class="touch" data-hold="up">▲</button><span class="spacer"></span><button class="touch" data-hold="left">◀</button><button class="touch" data-hold="down">▼</button><button class="touch" data-hold="right">▶</button></div><div class="actionpad"><button class="touch" data-tap="attack">J</button><button class="touch" data-tap="heavy">K</button><button class="touch" data-tap="jump">↑</button><button class="touch" data-tap="special">U</button><button class="touch" data-tap="form">G5</button><button class="touch" data-tap="haki">H</button></div></div>
+</main>
+<script>
+(()=>{
+const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'),game=document.querySelector('#game');
+const ui={health:document.querySelector('#healthFill'),wave:document.querySelector('#wave'),score:document.querySelector('#score'),form:document.querySelector('#form'),overlay:document.querySelector('#overlay'),toast:document.querySelector('#toast')};
+let W=960,H=600,scale=1,last=0,running=false,worldTime=0,score=0,wave=1,spawnTimer=0,toastTimer=0,shake=0,waveRemaining=0,intermission=0;
+const keys=new Set(),pressed=new Set(),shots=[],particles=[],enemies=[];
+const player={x:390,y:0,vx:0,vy:0,lane:0,health:100,maxHealth:100,face:1,onGround:true,form:0,haki:false,attackCd:0,combo:0,attackTime:0,attackName:'',invuln:0,airJump:true};
+const forms={0:'BASE',1:'GEAR 2',2:'GEAR 3',3:'GEAR 4',4:'GEAR 5'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a);
+function resize(){const r=game.getBoundingClientRect();scale=r.height/600;W=r.width/scale;canvas.width=Math.round(r.width*devicePixelRatio);canvas.height=Math.round(r.height*devicePixelRatio);ctx.setTransform(canvas.width/W,0,0,canvas.height/600,0,0)}
+new ResizeObserver(resize).observe(game);resize();
+function toast(text){ui.toast.textContent=text;ui.toast.classList.add('show');toastTimer=1.35}
+function start(){if(running)return;running=true;ui.overlay.classList.add('hidden');player.x=W*.42;player.y=0;player.health=100;player.form=0;player.haki=false;score=0;wave=1;waveRemaining=2;intermission=0;enemies.length=0;shots.length=0;spawnTimer=.4;toast('FIRST WAVE — MARINE DECKHANDS!')}
+document.querySelector('#startBtn').addEventListener('click',start);
+function endGame(){running=false;ui.overlay.innerHTML='<section class="panel"><div class="eyebrow">The sea remembers your name</div><h1>VOYAGE<br><span>COMPLETE</span></h1><p class="subtitle">You sent '+score+' navy troublemakers sailing. The Grand Line is still waiting for its next legend.</p><div class="feature"><span>✦ Wave '+String(wave).padStart(2,'0')+'</span><span>✦ Bounty '+String(score).padStart(4,'0')+'</span></div><button class="cta" id="againBtn">Sail again</button><div class="foot">The ocean never runs out of trouble.</div></section>';ui.overlay.classList.remove('hidden');document.querySelector('#againBtn').addEventListener('click',()=>{ui.overlay.innerHTML='<section class="panel"><div class="eyebrow">A rubber-hearted pirate adventure</div><h1>GRAND LINE:<br><span>CLOUDBREAK</span></h1><p class="subtitle">A storm has swallowed the sky-island. Bounce, stretch and send the navy flying — then awaken your legendary fluffy form.</p><div class="feature"><span>✦ 5 pirate forms</span><span>✦ Endless navy waves</span><span>✦ Haki-powered brawling</span></div><button class="cta" id="startBtn">Set sail</button><div class="foot">WASD / arrows to move · SPACE to jump · J K L U to attack<br>1–5 transform · 0 return · Q toggle Haki</div></section>';document.querySelector('#startBtn').addEventListener('click',start);start()})}
+function setForm(n){player.form=n;if(n===4){toast('GEAR 5 — SUN GOD AWAKENED!');burst(player.x,ground()-55,'#fff5ce',28)}else toast(n?`${forms[n]}!`:'BACK TO BASE!')}
+function attack(name){if(!running||player.attackCd>0)return;const cfg={pistol:[.24,.42,28,150],bazooka:[.54,.8,45,205],gatling:[.95,.16,9,180],rocket:[.7,.67,32,260]}[name];player.attackName=name;player.attackTime=cfg[1];player.attackCd=cfg[0];player.combo++;const dmg=cfg[2]*(1+player.form*.13)*(player.haki?1.55:1)*(player.form===4?1.35:1);let range=cfg[3]*(player.form===4?1.18:1);let hit=false;
+ if(name==='rocket'){player.vx=player.face*560;player.vy=-115;player.invuln=.45;burst(player.x,ground()-22,'#fff3d4',12)}
+ if(name==='gatling'){for(const e of enemies){if(Math.abs(e.x-player.x)<range&&Math.abs(e.y-player.y)<100){damage(e,dmg*.72,player.face*220);hit=true}}}
+ else {for(const e of enemies){const dx=e.x-player.x,dy=e.y-player.y;if(dx*player.face> -25&&dx*player.face<range&&Math.abs(dy)<100){damage(e,dmg,player.face*(name==='bazooka'?370:250));hit=true}}}
+ if(name==='pistol'||name==='bazooka'){shots.push({x:player.x+player.face*48,y:ground()-72,vx:player.face*(name==='bazooka'?620:800),life:.28,name,hit:false})}
+ if(name==='gatling')burst(player.x+player.face*70,ground()-65,'#ffd57b',6);
+ if(name==='bazooka')shake=.16;
+ if(hit)player.combo++;
+}
+function damage(e,dmg,knock){e.hp-=dmg;e.vx=knock;e.flash=.15;e.hitstun=.23;burst(e.x,e.y-35,player.haki?'#85ebeb':'#ffd07a',5);if(e.hp<=0){score+=100+wave*12;burst(e.x,e.y-38,'#f9d99d',17);e.dead=true}}
+function ground(){return 474}
+function spawnEnemy(){const left=Math.random()<.5;const spawnX=left?Math.max(38,player.x-rand(145,235)):Math.min(W-38,player.x+rand(145,235));enemies.push({x:spawnX,y:0,vx:0,hp:36+wave*8,max:36+wave*8,face:left?1:-1,flash:0,hitstun:0,attack:rand(.8,2),bob:rand(0,6),dead:false,lane:rand(-18,20),type:Math.random()<.32?'captain':'deckhand'});}
+function burst(x,y,color,n){for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-190,190),vy:rand(-220,75),life:rand(.22,.7),max:.7,color,size:rand(2,7),spin:rand(0,6)})}
+function input(){let dx=0,dy=0;if(keys.has('a')||keys.has('arrowleft')||keys.has('left'))dx--;if(keys.has('d')||keys.has('arrowright')||keys.has('right'))dx++;if(keys.has('w')||keys.has('arrowup')||keys.has('up'))dy--;if(keys.has('s')||keys.has('arrowdown')||keys.has('down'))dy++;
+ if(dx){const caps=[280,370,310,340,390],cap=caps[player.form];player.face=Math.sign(dx);player.vx+=dx*cap*4.2*dt;player.vx=clamp(player.vx,-cap,cap)}else player.vx*=Math.pow(.001,dt);
+ if(dy)player.lane=clamp(player.lane+dy*170*dt,-22,27);
+ if(pressed.has(' ')||pressed.has('space')){if(player.onGround){player.vy=-530;player.onGround=false;player.airJump=true}else if(player.airJump){player.vy=-440;player.airJump=false;burst(player.x,ground()-4,'#fff5d6',7)}}
+ if(pressed.has('1'))setForm(0);if(pressed.has('2'))setForm(1);if(pressed.has('3'))setForm(2);if(pressed.has('4'))setForm(3);if(pressed.has('5'))setForm(4);if(pressed.has('0'))setForm(0);
+ if(pressed.has('q')){player.haki=!player.haki;toast(player.haki?'ARMAMENT HAKI — ON':'HAKI — OFF');if(player.haki)burst(player.x,ground()-50,'#83eced',18)}
+ if(pressed.has('j'))attack('pistol');if(pressed.has('k'))attack('bazooka');if(pressed.has('l'))attack('gatling');if(pressed.has('u'))attack('rocket');
+ pressed.clear();}
+let dt=0;
+function pGround(){return ground()+player.lane}
+function update(step){dt=Math.min(step,.033);worldTime+=dt;if(!running)return;input();player.x+=player.vx*dt;player.x=clamp(player.x,28,W-28);player.y+=player.vy*dt;player.vy+=1450*dt;if(player.y>=0){player.y=0;player.vy=0;player.onGround=true;player.airJump=true}else player.onGround=false;player.attackCd=Math.max(0,player.attackCd-dt);player.attackTime=Math.max(0,player.attackTime-dt);player.invuln=Math.max(0,player.invuln-dt);if(player.haki&&Math.random()<dt*14)particles.push({x:player.x+rand(-38,38),y:pGround()-rand(25,92),vx:rand(-20,20),vy:-rand(15,80),life:.42,max:.42,color:'#85e6e9',size:rand(2,4),spin:0});
+ spawnTimer-=dt;if(waveRemaining>0&&spawnTimer<=0){spawnEnemy();waveRemaining--;spawnTimer=.62}
+ for(const e of enemies){if(e.dead)continue;e.flash=Math.max(0,e.flash-dt);e.hitstun=Math.max(0,e.hitstun-dt);e.attack-=dt;let dx=player.x-e.x;e.face=Math.sign(dx)||e.face;if(e.hitstun<=0&&Math.abs(dx)>58){e.vx+=e.face*(e.type==='captain'?140:105)*dt;e.vx=clamp(e.vx,-100,100)}else e.vx*=Math.pow(.002,dt);e.x+=e.vx*dt;e.x=clamp(e.x,10,W-10);if(Math.abs(dx)<63&&e.attack<=0&&player.invuln<=0){e.attack=e.type==='captain'?1.25:1.55;player.health-=e.type==='captain'?12:8;player.invuln=.65;player.vx+=e.face*190;shake=.22;burst(player.x,pGround()-60,'#ff8368',8);toast('OUCH! Keep moving!')}}
+ for(let i=enemies.length-1;i>=0;i--)if(enemies[i].dead)enemies.splice(i,1);
+ for(const s of shots){s.x+=s.vx*dt;s.life-=dt;if(!s.hit){for(const e of enemies){if(!e.dead&&Math.abs(e.x-s.x)<35){damage(e,s.name==='bazooka'?34:20,player.face*260);s.hit=true;break}}}}for(let i=shots.length-1;i>=0;i--)if(shots[i].life<=0||shots[i].hit)shots.splice(i,1);
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;p.life-=dt}for(let i=particles.length-1;i>=0;i--)if(particles[i].life<=0)particles.splice(i,1);
+ if(waveRemaining===0&&enemies.length===0){intermission+=dt;if(intermission>1.6){wave++;waveRemaining=Math.min(2+wave,8);spawnTimer=.55;intermission=0;toast(`WAVE ${String(wave).padStart(2,'0')} — MORE NAVY!`)}}else intermission=0;
+ if(player.health<=0){player.health=0;endGame()}ui.health.style.width=player.health+'%';ui.wave.textContent=String(wave).padStart(2,'0');ui.score.textContent=String(score).padStart(4,'0');ui.form.textContent=player.haki?'HAKI':forms[player.form];document.querySelectorAll('.ability').forEach(el=>el.classList.toggle('off',player.attackCd>0));toastTimer-=dt;if(toastTimer<=0)ui.toast.classList.remove('show');shake=Math.max(0,shake-dt);
+}
+function rr(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function line(x1,y1,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function drawCloud(x,y,s,a=1){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fff9eb';ctx.beginPath();ctx.ellipse(x,y,40*s,13*s,0,0,7);ctx.ellipse(x-19*s,y-7*s,17*s,15*s,0,0,7);ctx.ellipse(x+3*s,y-12*s,22*s,19*s,0,0,7);ctx.ellipse(x+24*s,y-5*s,18*s,14*s,0,0,7);ctx.fill();ctx.restore()}
+function background(){let g=ctx.createLinearGradient(0,0,0,600);g.addColorStop(0,'#68c8e2');g.addColorStop(.58,'#b5e7db');g.addColorStop(1,'#f8d59b');ctx.fillStyle=g;ctx.fillRect(0,0,W,600);
+ // warm sun and floating clouds
+ ctx.fillStyle='#fff1bd';ctx.globalAlpha=.72;ctx.beginPath();ctx.arc(W*.77,105,47,0,7);ctx.fill();ctx.globalAlpha=1;
+ const drift=(worldTime*12)% (W+160);drawCloud((W*.13-drift*.22+W+120)%(W+120)-40,106,1.05,.8);drawCloud((W*.55+drift*.15)%(W+130)-30,154,.72,.72);drawCloud((W*.92-drift*.1+W)%(W+70),78,.55,.72);
+ // far sky-island cliffs
+ ctx.fillStyle='#7faea2';ctx.beginPath();ctx.moveTo(0,311);ctx.quadraticCurveTo(W*.13,257,W*.27,300);ctx.quadraticCurveTo(W*.4,232,W*.56,297);ctx.quadraticCurveTo(W*.71,258,W*.84,301);ctx.quadraticCurveTo(W*.94,265,W,298);ctx.lineTo(W,420);ctx.lineTo(0,420);ctx.fill();
+ ctx.fillStyle='#557d72';ctx.beginPath();ctx.moveTo(0,340);ctx.quadraticCurveTo(W*.17,295,W*.34,340);ctx.quadraticCurveTo(W*.54,282,W*.7,337);ctx.quadraticCurveTo(W*.86,298,W,334);ctx.lineTo(W,422);ctx.lineTo(0,422);ctx.fill();
+ // island trees / mast silhouettes
+ for(let i=0;i<8;i++){const x=((i*197+60-worldTime*5)%(W+100)+W+100)%(W+100)-30;ctx.fillStyle=i%2?'#37675c':'#477669';ctx.fillRect(x-3,298,6,47);ctx.beginPath();ctx.arc(x,289,17+(i%3)*4,0,7);ctx.fill()}
+ // sea and shimmering stripes
+ let sea=ctx.createLinearGradient(0,350,0,490);sea.addColorStop(0,'#58bdc8');sea.addColorStop(1,'#237a91');ctx.fillStyle=sea;ctx.fillRect(0,350,W,145);
+ for(let i=0;i<18;i++){let x=((i*103+worldTime*22)%(W+120))-50,y=365+(i*37)%120;ctx.globalAlpha=.12;line(x,y,x+randFrame(i)*25,y,'#fff7d1',2);ctx.globalAlpha=1}
+ // distant ship
+ const sx=W*.79;ctx.fillStyle='#8c5445';ctx.beginPath();ctx.moveTo(sx-39,350);ctx.lineTo(sx+42,350);ctx.lineTo(sx+26,368);ctx.lineTo(sx-24,368);ctx.fill();line(sx,292,sx,350,'#654c3d',3);ctx.fillStyle='#f5dfad';ctx.beginPath();ctx.moveTo(sx+3,296);ctx.lineTo(sx+31,333);ctx.lineTo(sx+3,329);ctx.fill();ctx.beginPath();ctx.moveTo(sx-3,303);ctx.lineTo(sx-24,337);ctx.lineTo(sx-3,330);ctx.fill();
+ // foreground island deck
+ ctx.fillStyle='#c28a57';ctx.beginPath();ctx.moveTo(0,430);ctx.quadraticCurveTo(W*.5,400,W,429);ctx.lineTo(W,600);ctx.lineTo(0,600);ctx.fill();ctx.fillStyle='#e2b974';ctx.beginPath();ctx.moveTo(0,434);ctx.quadraticCurveTo(W*.5,409,W,435);ctx.lineTo(W,480);ctx.quadraticCurveTo(W*.5,453,0,480);ctx.fill();
+ // planks
+ for(let y=473;y<600;y+=35){ctx.globalAlpha=.23;line(0,y,W,y,'#704934',2);ctx.globalAlpha=1}for(let x=-20;x<W;x+=105){line(x,469,x+((x*13)%31),600,'#83543c',1)}
+ // rope posts / island debris
+ for(const x of [25,W-25]){rr(x-8,393,16,56,5,'#936140');ctx.fillStyle='#d9b677';ctx.beginPath();ctx.arc(x,394,13,Math.PI,0);ctx.fill();line(x-4,405,x+4,405,'#684a39',2)}
+}
+function randFrame(i){return .5+((i*37)%80)/100}
+function drawHero(){const foot=pGround()+player.y;ctx.save();ctx.globalAlpha=.22;ctx.fillStyle='#153341';ctx.beginPath();ctx.ellipse(player.x,pGround()+2,27,7,0,0,7);ctx.fill();ctx.restore();ctx.save();ctx.translate(player.x,foot);ctx.scale(player.face,1);const bob=player.onGround?Math.sin(worldTime*11)*1.5:0;ctx.translate(0,bob);let stretch=player.attackTime>0&&player.attackName==='pistol'?1.5:1;let fluffy=player.form===4;let rubber=player.form===3;
+ if(player.form===1){ctx.globalAlpha=.42;ctx.strokeStyle='#ff9979';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,-54,42+Math.sin(worldTime*25)*5,0,7);ctx.stroke();ctx.globalAlpha=1}
+ if(player.form===4||player.form===3){ctx.strokeStyle=fluffy?'#fff5d8':'#e8754f';ctx.lineWidth=6;ctx.globalAlpha=.86;ctx.beginPath();ctx.arc(0,-55,39+Math.sin(worldTime*9)*3,0,7);ctx.stroke();ctx.globalAlpha=1}
+ // legs and sandals
+ ctx.strokeStyle='#f3a277';ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8,-27);ctx.lineTo(-12,-7);ctx.moveTo(8,-27);ctx.lineTo(13,-7);ctx.stroke();rr(-22,-9,16,6,3,'#623d32');rr(6,-9,18,6,3,'#623d32');
+ // shorts
+ rr(-18,-42,36,23,7,'#287eaa');line(0,-37,0,-20,'#a5e3d9',2);
+ // torso, shirt/vest
+ ctx.fillStyle=fluffy?'#fff9e9':'#e95f45';ctx.beginPath();ctx.moveTo(-19,-76);ctx.quadraticCurveTo(0,-84,19,-76);ctx.lineTo(16,-39);ctx.quadraticCurveTo(0,-33,-16,-39);ctx.closePath();ctx.fill();if(!fluffy){line(-7,-75,0,-48,'#ffd57d',3);line(7,-75,0,-48,'#ffd57d',3)}else{ctx.fillStyle='#ffba65';ctx.beginPath();ctx.arc(0,-60,4,0,7);ctx.fill()}
+ // arms, stretched rubber punch
+ ctx.strokeStyle=fluffy?'#fff9e9':'#f3a277';ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-14,-71);ctx.lineTo(-25,-54);ctx.stroke();ctx.beginPath();ctx.moveTo(14,-71);if(player.attackTime>0&&player.attackName==='pistol'){ctx.lineWidth=13;ctx.lineTo(35*stretch,-67);ctx.lineTo(52*stretch,-66)}else if(player.attackTime>0&&player.attackName==='bazooka'){ctx.lineTo(34,-68);ctx.lineTo(50,-64)}else ctx.lineTo(24,-53);ctx.stroke();ctx.fillStyle='#f3a277';ctx.beginPath();ctx.arc(player.attackTime>0?50*stretch:24,player.attackTime>0?-66:-53,8,0,7);ctx.fill();
+ // neck and face
+ ctx.fillStyle='#f5b487';ctx.beginPath();ctx.ellipse(0,-80,15,17,0,0,7);ctx.fill();ctx.fillStyle='#291e24';ctx.beginPath();ctx.ellipse(0,-91,17,10,0,Math.PI,0);ctx.fill();ctx.fillRect(-16,-91,32,8);ctx.fillStyle='#241d24';ctx.beginPath();ctx.ellipse(6,-81,1.8,2.4,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(4,-74,5,.1,1.3);ctx.strokeStyle='#9a5142';ctx.lineWidth=1.5;ctx.stroke();
+ if(fluffy){ctx.fillStyle='#fff9e9';for(const [x,y,r] of [[-13,-99,9],[-6,-106,11],[4,-108,12],[14,-101,10],[21,-91,7],[-19,-90,7],[0,-95,11]]){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}ctx.fillStyle='#f6ffff';ctx.beginPath();ctx.ellipse(-3,-111,18,5,-.2,0,7);ctx.fill();ctx.fillStyle='#f3a277';ctx.beginPath();ctx.arc(0,-83,16,.16,2.95);ctx.strokeStyle='#f3a277';ctx.lineWidth=2;ctx.stroke()}
+ if(player.haki){ctx.globalAlpha=.34;ctx.strokeStyle='#62dfe8';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-55,34+Math.sin(worldTime*12)*3,0,7);ctx.stroke();ctx.globalAlpha=1}
+ ctx.restore();}
+function drawEnemy(e){const foot=ground()+e.lane;ctx.save();ctx.globalAlpha=.2;ctx.fillStyle='#173341';ctx.beginPath();ctx.ellipse(e.x,foot+2,24,7,0,0,7);ctx.fill();ctx.restore();ctx.save();ctx.translate(e.x,foot);ctx.scale(e.face,1);let flash=e.flash>0;ctx.strokeStyle=flash?'#fff':'#d99b73';ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,-23);ctx.lineTo(-10,-5);ctx.moveTo(7,-23);ctx.lineTo(10,-5);ctx.stroke();rr(-18,-6,16,5,3,'#293a52');rr(4,-6,17,5,3,'#293a52');rr(-17,-51,34,32,8,flash?'#fff1c8':e.type==='captain'?'#9b4c4a':'#3e7494');ctx.strokeStyle=flash?'#fff':'#d99b73';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(-13,-45);ctx.lineTo(-24,-31);ctx.moveTo(13,-44);ctx.lineTo(25,-31);ctx.stroke();ctx.fillStyle='#e7b08a';ctx.beginPath();ctx.arc(0,-64,12,0,7);ctx.fill();ctx.fillStyle=e.type==='captain'?'#753b3a':'#26384d';ctx.beginPath();ctx.ellipse(0,-71,16,7,0,Math.PI,0);ctx.fill();ctx.fillRect(-16,-71,32,4);ctx.fillStyle='#211c24';ctx.beginPath();ctx.arc(4,-64,1.5,0,7);ctx.fill();if(e.type==='captain'){ctx.fillStyle='#e9cfaa';ctx.fillRect(-8,-41,16,4)}
+ // little health tick
+ ctx.restore();ctx.fillStyle='#1b3444';ctx.fillRect(e.x-19,foot-93,38,5);ctx.fillStyle='#ff8063';ctx.fillRect(e.x-18,foot-92,36*clamp(e.hp/e.max,0,1),3);}
+function draw(){ctx.save();if(shake>0)ctx.translate(rand(-6,6),rand(-4,4));background(); // foreground props
+ // occasional fluttering gulls
+ ctx.strokeStyle='#fff6df';ctx.lineWidth=2;for(let i=0;i<3;i++){let x=(i*213+worldTime*32)%(W+40)-20,y=220+Math.sin(worldTime*2+i)*10;ctx.beginPath();ctx.moveTo(x-7,y);ctx.quadraticCurveTo(x,y-6,x+2,y);ctx.quadraticCurveTo(x+8,y-7,x+12,y);ctx.stroke()}
+ for(const e of enemies)if(!e.dead)drawEnemy(e);
+ for(const s of shots){ctx.save();ctx.strokeStyle=s.name==='bazooka'?'#ff8b67':'#ffdc80';ctx.lineWidth=s.name==='bazooka'?15:7;ctx.lineCap='round';ctx.globalAlpha=.7;ctx.beginPath();ctx.moveTo(s.x-s.vx*.035,s.y);ctx.lineTo(s.x,s.y);ctx.stroke();ctx.restore()}
+ drawHero();for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;if(p.size>5){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.spin);ctx.fillRect(-p.size*.5,-p.size*.5,p.size,p.size);ctx.restore()}else{ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,7);ctx.fill()}}ctx.globalAlpha=1;
+ // deck boundary accents
+ ctx.globalAlpha=.4;line(0,464,W,464,'#fff0c8',2);ctx.globalAlpha=1;ctx.restore();}
+function loop(t){const step=(t-last)/1000||0;last=t;update(step);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+const aliases={left:'left',right:'right',up:'up',down:'down'};
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!keys.has(k))pressed.add(k);keys.add(k);if(k==='enter'&&!running)start()},{passive:false});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
+for(const button of document.querySelectorAll('.touch')){let activeKey=null;button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);const hold=button.dataset.hold,tap=button.dataset.tap;if(hold){activeKey=aliases[hold];keys.add(activeKey)}else{const map={attack:'j',heavy:'k',jump:'space',special:'u',form:'5',haki:'q'};activeKey=map[tap];if(activeKey)pressed.add(activeKey)}},{passive:false});const release=()=>{if(activeKey&&button.dataset.hold)keys.delete(activeKey);activeKey=null};button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release)}
+})();
+</script>
+</body>
+</html>
